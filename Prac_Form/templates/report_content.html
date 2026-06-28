@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{%block content%}
+
+<div class="jumbotron">
+{% set has_lower = false %}
+{% set has_upper = false %}
+{% set has_num = false %}
+
+{% if username is defined and username %}
+{% for ch in username %}
+{# only update flags while not all true #}
+{% if not (has_lower and has_upper and has_num) %}
+{% if ch.islower() %}
+{% set has_lower = true %}
+{% elif ch.isupper() %}
+{% set has_upper = true %}
+{% elif ch.isdigit() %}
+{% set has_num = true %}
+{% endif %}
+{% endif %}
+{% endfor %}
+{% endif %}
+
+<p>Has lowercase: {{ has_lower }}</p>
+<p>Has uppercase: {{ has_upper }}</p>
+<p>Has number: {{ has_num }}</p>
+</div>
+
+
+{% endblock %}

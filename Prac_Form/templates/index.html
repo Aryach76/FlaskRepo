@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{%block content%}
+
+<div class="jumbotron">
+    <h1>enter the user below to check if passing all requirements</h1>
+     
+     <form action="{{url_for('report_content')}}">
+        <label for="username">Username</label>
+        <input type="string" value="username">
+        <input type="submit" value="Submit">
+     </form>
+    
+    </div>
+
+{% endblock %}
